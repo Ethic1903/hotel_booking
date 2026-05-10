@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Бронирования{% endblock %}
+
+{% block content %}
+<section class="filters">
+    <form method="get" class="filters-form">
+        <input type="text" name="search" placeholder="Поиск" value="{{ filters.search }}">
+        <select name="status">
+            <option value="">Все статусы</option>
+            {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <select name="hotel">
+            <option value="">Все отели</option>
+            {% for hotel in hotels %}
+            <option value="{{ hotel.id }}" {% if filters.hotel == hotel.id|stringformat:"s" %}selected{% endif %}>{{ hotel.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="room">
+            <option value="">Все номера</option>
+            {% for room in rooms %}
+            <option value="{{ room.id }}" {% if filters.room == room.id|stringformat:"s" %}selected{% endif %}>{{ room.hotel.name }} · {{ room.number }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Применить</button>
+    </form>
+</section>
+
+<section class="table-section">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Гость</th>
+                <th>Отель</th>
+                <th>Номер</th>
+                <th>Даты</th>
+                <th>Статус</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in booking_list %}
+            <tr>
+                <td>{{ booking.guest_name }}</td>
+                <td>{{ booking.room.hotel.name }}</td>
+                <td>{{ booking.room.number }}</td>
+                <td>{{ booking.check_in }} → {{ booking.check_out }}</td>
+                <td>{{ booking.get_status_display }}</td>
+                <td class="row-actions">
+                    <a href="{% url 'booking_detail' booking.pk %}">Открыть</a>
+                    <a href="{% url 'booking_update' booking.pk %}">Изменить</a>
+                    <a href="{% url 'booking_delete' booking.pk %}">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Бронирования не найдены.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% if is_paginated %}
+<nav class="pagination">
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Вперёд</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

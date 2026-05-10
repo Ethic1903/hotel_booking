@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Бронирование{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <h2>{% if object %}Редактирование бронирования{% else %}Новое бронирование{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit">Сохранить</button>
+            <a href="{% url 'booking_list' %}">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

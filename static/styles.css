@@ -1,0 +1,97 @@
+:root {
+    color: #1f2933;
+    background: #f5f7fb;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f5f7fb;
+}
+
+a {
+    color: #1b4b7a;
+    text-decoration: none;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #d9e2ec;
+}
+
+.page-content {
+    padding: 24px 32px 48px;
+}
+
+.primary-link {
+    background: #1b4b7a;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+}
+
+.filters-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.filters-form input,
+.filters-form select,
+.filters-form button {
+    padding: 8px 10px;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.table-section {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #edf2f7;
+    text-align: left;
+}
+
+.row-actions a {
+    margin-right: 10px;
+}
+
+.form-card,
+.detail-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    max-width: 640px;
+}
+
+.form-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+}
+
+.pagination {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}

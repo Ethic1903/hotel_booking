@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Детали бронирования{% endblock %}
+
+{% block content %}
+<section class="detail-card">
+    <h2>Бронирование #{{ booking.id }}</h2>
+    <ul class="detail-list">
+        <li><strong>Гость:</strong> {{ booking.guest_name }}</li>
+        <li><strong>Телефон:</strong> {{ booking.guest_phone|default:"—" }}</li>
+        <li><strong>Email:</strong> {{ booking.guest_email|default:"—" }}</li>
+        <li><strong>Отель:</strong> {{ booking.room.hotel.name }}</li>
+        <li><strong>Номер:</strong> {{ booking.room.number }}</li>
+        <li><strong>Даты:</strong> {{ booking.check_in }} → {{ booking.check_out }}</li>
+        <li><strong>Статус:</strong> {{ booking.get_status_display }}</li>
+        <li><strong>Заметки:</strong> {{ booking.notes|default:"—" }}</li>
+    </ul>
+    <div class="form-actions">
+        <a href="{% url 'booking_update' booking.pk %}">Редактировать</a>
+        <a href="{% url 'booking_list' %}">Назад к списку</a>
+    </div>
+</section>
+{% endblock %}
